@@ -1,0 +1,20 @@
+-- สคริปต์สำหรับระบบในเกมที่คุณสร้างเอง (Roblox Studio)
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+-- 1. ปรับความเร็วในการวิ่ง (ค่าปกติของ Roblox คือ 16)
+humanoid.WalkSpeed = 50 
+
+-- 2. ปรับขนาดตัวละครให้ใหญ่ขึ้น (ใช้ได้กับตัวละครแบบ R15)
+local depth = humanoid:FindFirstChild("BodyDepthScale")
+local height = humanoid:FindFirstChild("BodyHeightScale")
+local width = humanoid:FindFirstChild("BodyWidthScale")
+local head = humanoid:FindFirstChild("HeadScale")
+
+if depth and height and width and head then
+    depth.Value = 3   -- ขยายความหนา 3 เท่า
+    height.Value = 3  -- ขยายความสูง 3 เท่า
+    width.Value = 3   -- ขยายความกว้าง 3 เท่า
+    head.Value = 3    -- ขยายหัว 3 เท่า
+end
